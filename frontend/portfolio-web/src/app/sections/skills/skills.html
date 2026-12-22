@@ -1,0 +1,74 @@
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Skills</span>
+      <h2 class="section-title">Technical toolkit &amp; engineering stack</h2>
+      <p class="section-subtitle">
+        Technologies, databases, deployment workflows, and AI-accelerated tooling I use to build and ship reliable software.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      @for (group of skillCategories(); track group.id) {
+        <article class="card card-interactive skill-card">
+          <div class="skill-head">
+            <div class="skill-icon">
+              @switch (group.icon) {
+                @case ('code') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                }
+                @case ('server') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                  </svg>
+                }
+                @case ('database') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                }
+                @case ('cloud') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                  </svg>
+                }
+                @case ('sparkles') {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
+                  </svg>
+                }
+                @default {
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="13.5" cy="6.5" r="0.5"></circle>
+                    <circle cx="17.5" cy="10.5" r="0.5"></circle>
+                    <circle cx="8.5" cy="7.5" r="0.5"></circle>
+                    <circle cx="6.5" cy="12.5" r="0.5"></circle>
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"></path>
+                  </svg>
+                }
+              }
+            </div>
+            <div>
+              <h3>{{ group.name }}</h3>
+              <p>{{ group.description }}</p>
+            </div>
+          </div>
+
+          <div class="skill-tags">
+            @for (skill of group.skills; track skill) {
+              <span class="chip skill-pill">{{ skill }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

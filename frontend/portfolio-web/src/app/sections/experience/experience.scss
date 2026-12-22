@@ -1,0 +1,105 @@
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-left: 2rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--border-subtle));
+  }
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -2rem;
+  top: 1.6rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 3px solid var(--border-accent);
+
+  &.current {
+    background: var(--accent-bright);
+    border-color: var(--bg-primary);
+    box-shadow: 0 0 0 5px var(--accent-glow);
+  }
+}
+
+.exp-card {
+  padding: 1.6rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  h3 {
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+  }
+}
+
+.exp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.exp-company {
+  font-weight: 600;
+  color: var(--accent-bright);
+  font-size: 0.98rem;
+  margin-top: 0.15rem;
+}
+
+.exp-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.exp-highlights {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+
+  li::marker {
+    color: var(--accent-bright);
+  }
+}
+
+.exp-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 1.45rem;
+  }
+
+  .timeline-marker {
+    left: -1.45rem;
+    width: 14px;
+    height: 14px;
+  }
+
+  .exp-card {
+    padding: 1.3rem;
+  }
+}

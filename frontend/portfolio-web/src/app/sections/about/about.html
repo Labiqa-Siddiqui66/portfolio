@@ -1,0 +1,68 @@
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">About Me</span>
+      <h2 class="section-title">Engineering scalable web systems from database to UI</h2>
+      <p class="section-subtitle">
+        A blend of computer systems engineering fundamentals and practical full-stack execution across enterprise .NET and modern JavaScript frameworks.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="card about-story">
+        <h3>Who I Am</h3>
+        <p class="story-text">{{ profile().bio }}</p>
+        <p class="story-text">{{ profile().summary }}</p>
+
+        <div class="info-group">
+          <h4>Languages</h4>
+          <div class="language-chips">
+            @for (lang of profile().languages; track lang.name) {
+              <span class="chip">
+                {{ lang.name }} <span class="lang-level">&middot; {{ lang.proficiency }}</span>
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="info-group contact-box">
+          <h4>Direct Contact</h4>
+          <div class="contact-list">
+            <a [href]="'mailto:' + profile().email" class="contact-item">
+              <span class="contact-label mono">Email</span>
+              <span class="contact-value">{{ profile().email }}</span>
+            </a>
+
+            @if (profile().showPhone && profile().phone) {
+              <a [href]="'tel:' + profile().phone" class="contact-item">
+                <span class="contact-label mono">Phone</span>
+                <span class="contact-value">{{ profile().phone }}</span>
+              </a>
+            }
+
+            <a [href]="profile().linkedInUrl" target="_blank" rel="noopener" class="contact-item">
+              <span class="contact-label mono">LinkedIn</span>
+              <span class="contact-value">linkedin.com/in/labiqa2702</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="education-col">
+        <h3 class="col-heading">Academic Background</h3>
+        <div class="education-list">
+          @for (edu of education(); track edu.id) {
+            <article class="card card-interactive edu-card">
+              <div class="edu-top">
+                <span class="chip chip-accent">{{ edu.period }}</span>
+                <span class="edu-score mono">{{ edu.score }} {{ edu.scoreLabel }}</span>
+              </div>
+              <h4>{{ edu.degree }}</h4>
+              <p>{{ edu.institution }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

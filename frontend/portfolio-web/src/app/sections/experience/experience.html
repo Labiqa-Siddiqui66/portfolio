@@ -1,0 +1,50 @@
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Experience</span>
+      <h2 class="section-title">Career journey &amp; hands-on engineering</h2>
+      <p class="section-subtitle">
+        From university machine learning research and full-stack internships to shipping production enterprise applications.
+      </p>
+    </div>
+
+    <div class="timeline">
+      @for (item of experience(); track item.id) {
+        <article class="timeline-item">
+          <div class="timeline-marker" [class.current]="item.isCurrent"></div>
+
+          <div class="card card-interactive exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-badges">
+                  <span class="chip" [class.chip-accent]="item.isCurrent">{{ item.period }}</span>
+                  <span class="chip">{{ item.employmentType }}</span>
+                </div>
+                <h3>{{ item.role }}</h3>
+                <p class="exp-company">{{ item.company }}</p>
+              </div>
+            </div>
+
+            <p class="exp-description">{{ item.description }}</p>
+
+            @if (item.highlights.length > 0) {
+              <ul class="exp-highlights">
+                @for (point of item.highlights; track point) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
+            }
+
+            @if (item.techStack.length > 0) {
+              <div class="exp-tech">
+                @for (tech of item.techStack; track tech) {
+                  <span class="chip">{{ tech }}</span>
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

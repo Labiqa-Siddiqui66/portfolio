@@ -1,0 +1,27 @@
+<section id="certifications" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Certifications</span>
+      <h2 class="section-title">Certifications &amp; professional recognition</h2>
+      <p class="section-subtitle">
+        Verified technical coursework and industry internship credentials including letters of recommendation.
+      </p>
+    </div>
+
+    <div class="cert-grid">
+      @for (cert of certifications(); track cert.id) {
+        <article class="card card-interactive cert-card">
+          <div class="cert-top">
+            <span class="chip" [class.chip-gold]="hasRecognition(cert)" [class.chip-accent]="!hasRecognition(cert)">
+              {{ cert.category }}
+            </span>
+            <span class="cert-issuer mono">{{ cert.issuer }}</span>
+          </div>
+
+          <h3>{{ cert.title }}</h3>
+          <p class="cert-note">{{ cert.credentialNote }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

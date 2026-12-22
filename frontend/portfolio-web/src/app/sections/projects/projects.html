@@ -1,0 +1,82 @@
+<section id="projects" class="section">
+  <div class="container">
+    <div class="projects-top">
+      <div class="section-header projects-header">
+        <span class="section-eyebrow">Projects</span>
+        <h2 class="section-title">Selected applications &amp; platforms</h2>
+        <p class="section-subtitle">
+          Production HR systems, diagnostic laboratory platforms, CMS portals, and interactive web apps built with .NET, Angular, and React.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+        @for (category of categories(); track category) {
+          <button
+            type="button"
+            role="tab"
+            class="filter-btn"
+            [class.active]="selectedCategory() === category"
+            [attr.aria-selected]="selectedCategory() === category"
+            (click)="selectCategory(category)"
+          >
+            {{ category }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of filteredProjects(); track project.id) {
+        <article class="card card-interactive project-card" [class.featured]="project.featured">
+          <div class="project-meta">
+            <span class="chip chip-accent">{{ project.category }}</span>
+            <div class="project-right-meta">
+              @if (project.featured) {
+                <span class="chip chip-gold">Featured</span>
+              }
+              <span class="project-period mono">{{ project.period }}</span>
+            </div>
+          </div>
+
+          <div class="project-heading">
+            <h3>{{ project.title }}</h3>
+            <p class="project-subtitle">{{ project.subtitle }}</p>
+          </div>
+
+          <p class="project-desc">{{ project.description }}</p>
+
+          @if (project.highlights.length > 0) {
+            <ul class="project-highlights">
+              @for (item of project.highlights; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+
+          <div class="project-footer">
+            <div class="project-stack">
+              @for (tech of project.techStack; track tech) {
+                <span class="chip">{{ tech }}</span>
+              }
+            </div>
+
+            @if (project.liveUrl || project.repoUrl) {
+              <div class="project-links">
+                @if (project.liveUrl) {
+                  <a [href]="project.liveUrl" target="_blank" rel="noopener" class="project-link">
+                    Live Demo &rarr;
+                  </a>
+                }
+                @if (project.repoUrl) {
+                  <a [href]="project.repoUrl" target="_blank" rel="noopener" class="project-link">
+                    Source Code &rarr;
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
