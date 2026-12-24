@@ -1,12 +1,8 @@
-name: Deploy .NET API to Azure App Service
+name: Deploy .NET API to Azure App Service (Manual)
 
+# Trigger manually from the Actions tab once Azure App Service secrets are configured.
+# Re-enable push triggers when hosting the backend on Azure.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'backend/**'
-      - '.github/workflows/deploy-api.yml'
   workflow_dispatch:
 
 jobs:

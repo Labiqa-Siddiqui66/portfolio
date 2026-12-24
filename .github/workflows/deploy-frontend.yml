@@ -1,23 +1,12 @@
-name: Deploy Angular Frontend to Azure Static Web Apps
+name: Deploy Angular Frontend to Azure Static Web Apps (Manual)
 
+# Trigger manually from the Actions tab once Azure Static Web Apps secrets are configured.
+# Frontend currently auto-deploys on push via Vercel CI/CD.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/deploy-frontend.yml'
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-    paths:
-      - 'frontend/**'
   workflow_dispatch:
 
 jobs:
   build-and-deploy:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     name: Build and Deploy Job
 
@@ -61,14 +50,3 @@ jobs:
           skip_app_build: true
           app_location: 'frontend/portfolio-web/dist/portfolio-web/browser'
           output_location: ''
-
-  close-pull-request:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
-    runs-on: ubuntu-latest
-    name: Close Pull Request Job
-    steps:
-      - name: Close Pull Request Preview
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          action: 'close'
