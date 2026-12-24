@@ -30,7 +30,9 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-else
+// Behind Render / Azure reverse proxies, TLS is terminated at the edge.
+// Only enable HTTPS redirection when explicitly configured.
+else if (builder.Configuration.GetValue<bool>("EnableHttpsRedirection"))
 {
     app.UseHttpsRedirection();
 }
