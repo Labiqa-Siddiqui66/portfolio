@@ -14,7 +14,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
     summary:
       'Seeking a growth-oriented role where I can leverage my Full Stack Development expertise, contribute to innovative projects, and continuously expand my technical knowledge and professional capabilities.',
     location: 'Karachi, Pakistan',
-    availabilityStatus: 'Open to Full-Stack Roles & Consulting',
+    availabilityStatus: 'Full Stack Engineer • .NET Core & Angular',
     email: 'labiqa27ned@gmail.com',
     phone: '',
     showPhone: false,

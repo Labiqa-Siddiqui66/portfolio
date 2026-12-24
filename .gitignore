@@ -28,4 +28,5 @@ Thumbs.db
 
 # Source CV copy at repo root (the served copy lives in backend/Portfolio.Api/wwwroot/files/)
 /CV.pdf
+/Labiqa_Siddiqui_CV_Editable.html
 
